@@ -1,20 +1,18 @@
-import { useColorScheme } from 'react-native';
-import { palette, type ThemeColors, type ThemeName } from '@/lib/tokens';
+import { useTheme } from '@/context/ThemeContext';
+import { type ThemeColors, type ThemeName } from '@/lib/tokens';
+import { useThemeName as useThemeNameFromContext } from '@/context/ThemeContext';
 
 /**
- * Resolves the active theme color set from the OS scheme.
+ * Convenience accessor for just the semantic color set of the active theme.
  *
- * This is the foundation hook. The full priority-based theme engine
- * (user override > system) with flash-less switching lands in P0.6; here it
- * tracks the OS scheme so screens render correct colors in light + OLED dark.
+ * Kept for ergonomics where a component only needs colors. It now reads from
+ * the runtime `ThemeProvider` (P0.2) so it stays in sync with `useToken()` and
+ * swaps instantly on theme change. Prefer `useToken()` for anything beyond colors.
  */
 export function useThemeColors(): ThemeColors {
-  const scheme = useColorScheme();
-  const name: ThemeName = scheme === 'dark' ? 'dark' : 'light';
-  return palette[name];
+  return useTheme().colors;
 }
 
 export function useThemeName(): ThemeName {
-  const scheme = useColorScheme();
-  return scheme === 'dark' ? 'dark' : 'light';
+  return useThemeNameFromContext();
 }
