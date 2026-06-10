@@ -1,24 +1,37 @@
 # Phase 9 · Analytics & Insights (Time Auditing)
 
-> Read `04_RN_CODE_RULES.md` first.
-> Persona: **Senior React Native Data-Viz Engineer**.
+> Read `04_RN_CODE_RULES.md` **and `05_SIGNATURE_MOTION.md`** first.
+> Persona: **Senior React Native Data-Viz Engineer with an elite motion eye**.
 > Charts: `@shopify/react-native-skia` (Canvas API — not SVG, not web chart libs like recharts).
 > Layout: `View` bento grid with `ScrollView`. Animations: Reanimated 3. No `<svg>`, no D3,
 > no recharts, no chart.js. Stats computed via pure TS functions in `src/lib/analytics.ts`.
+>
+> 🎬 **Signature feel for this phase:** this dashboard must look like an *award-winning* data story, not
+> a business report. Cards **Cascade** in on mount; every chart **draws itself on** (arcs sweep, bars
+> grow from baseline, lines trace, `springBouncy`); numbers **Morph/roll** to their value (never appear
+> instantly); switching timeframe **cross-fades and re-animates** the data. Big confident Display
+> numbers, thin elegant gradient-colored charts. Make people *want* to check their stats.
 
 ---
 
 ### P9.1 — Analytics bento dashboard
-**Goal:** The insights hub.
+**Goal:** The insights hub — an award-winning data story.
 **Build:** `/analytics` masonry of `BentoCard`s (varied sizes): total focus time, top categories, adherence,
-streaks, trend. Subtle hover/press lift; cohesive gutters/radii.
-**States:** empty (not enough data → friendly prompt), loading skeleton, populated. **Done when:** layout feels intentional and premium in both themes.
+streaks, trend. Cohesive gutters/radii; lit card surfaces (not flat).
+**Feel:** cards **Cascade** in on mount (stagger `index*40`, FadeIn + 8px rise); each Lifts on press;
+the hero figures **Morph/roll** to value. Scrolling carries gentle parallax on any ambient layer.
+**States:** empty (not enough data → friendly prompt with drifting orbs), loading shimmer skeleton,
+populated. **Done when:** the dashboard Cascades in beautifully, feels intentional and premium in both themes.
 
 ### P9.2 — Data-viz widgets (animated pie / bar)
-**Goal:** Elegant charts.
+**Goal:** Elegant charts that *perform*.
 **Build:** Reusable Skia pie/donut + horizontal bar components, thin-lined, color-coded to tag gradients,
-with spring entrance/transition animations and tabular-num value labels.
-**Done when:** charts animate smoothly, map to tag colors, and read cleanly at a glance.
+with tabular-num value labels.
+**Feel:** charts **draw themselves on** — donut arcs **sweep** from 12 o'clock, bars **grow** from the
+baseline, lines **trace** left-to-right, all on `springBouncy` with a slight per-segment stagger; value
+labels **Morph** up to their number as the shape draws. Re-data (timeframe change) animates from the old
+shape to the new (interpolated), never a hard redraw. Touch a segment → it lifts/highlights with a `soft` haptic.
+**Done when:** charts draw-on smoothly, morph between datasets, map to tag colors, and read cleanly at a glance.
 
 ### P9.3 — Timeframe toggle (daily → yearly)
 **Goal:** Fluid range switching.

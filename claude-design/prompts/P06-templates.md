@@ -1,10 +1,15 @@
 # Phase 6 · Templates & Routines
 
-> Read `04_RN_CODE_RULES.md` first.
-> Persona: **Senior React Native Engineer**.
+> Read `04_RN_CODE_RULES.md` **and `05_SIGNATURE_MOTION.md`** first.
+> Persona: **Senior React Native Engineer with an elite motion eye**.
 > Template canvas: `ScrollView` or custom `Animated.View` mini-timeline. Drag-to-add blocks:
 > Gesture Handler + Reanimated. Template cards: `FlatList`. Expo Router `/templates/[id]`.
 > No web canvas, no HTML drag API, no framer-motion.
+>
+> 🎬 **Signature feel for this phase:** building a routine should feel like *molding clay* — blocks drag
+> in 1:1 from the palette and **Settle** into place; the library **Cascades** in; applying a template
+> shows a translucent **ghost preview** that breathes faintly before commit, then the blocks **Fly** in
+> staggered. The "update all instances?" prompt **Blooms** in, never jumps.
 
 ---
 
@@ -28,11 +33,16 @@ name + icon → creates a `Template` (converting absolute times to the chosen ti
 **Done when:** a real day becomes a reusable template that re-applies faithfully.
 
 ### P6.4 — Apply template (one-tap / drag / ghost preview)
-**Goal:** Deploy a routine onto a date.
+**Goal:** Deploy a routine onto a date — a "wow" moment.
 **Build:** `apply-template` sheet: pick a template; a **semi-transparent ghost preview** shows placement on
 the day before commit; one-tap deploy or drag from a drawer onto the timeline. Creates a `TemplateInstance`
 linking generated blocks (`source: 'template'`).
-**States:** preview, conflict-on-apply (reuse P3.7). **Done when:** applying populates the day and links instances.
+**Feel:** the ghost preview **breathes faintly** (so it reads as "not yet real") and follows the finger 1:1
+when drag-placing; on commit, the ghosts **solidify and Fly** into place **staggered** (Cascade, each block
+`index*40`), gradients fading in last, with a single `success` haptic when the set lands. Conflict states
+glow softly, never alarm.
+**States:** preview (breathing), placing (1:1), conflict-on-apply (reuse P3.7). **Done when:** applying
+populates the day with the staggered solidify-and-Fly, links instances, and handles conflict calmly.
 
 ### P6.5 — Master linking + global-update prompt + local override
 **Goal:** Keep applied routines in sync as habits evolve.

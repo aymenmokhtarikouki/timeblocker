@@ -1,11 +1,16 @@
 # Phase 0 · Foundation & Architecture
 
 > Read `00_START_HERE.md`, `01_DESIGN_SYSTEM.md`, `02_DATA_MODEL.md`, `03_SCREEN_MAP.md`,
-> `04_RN_CODE_RULES.md` before any prompt here. Each prompt is one `next`.
-> Persona: **Principal React Native / Expo Engineer**.
+> `04_RN_CODE_RULES.md`, `05_SIGNATURE_MOTION.md` before any prompt here. Each prompt is one `next`.
+> Persona: **Principal React Native / Expo Engineer with an elite motion-design eye**.
 > Stack: **React Native + Expo + TypeScript strict + NativeWind + Reanimated 3 + Gesture Handler**.
 > Every component: `View/Text/Pressable`. Every animation: Reanimated 3. Every blur: `expo-blur BlurView`.
 > Every gradient: `expo-linear-gradient`. Zero web APIs. Zero framer-motion. No stubs, no placeholder code.
+>
+> 🎬 **Elite-feel mandate (every prompt):** this phase lays the *foundation the entire app's feel is
+> built on*. The motion system, tokens, and theme engine here must encode `05_SIGNATURE_MOTION.md`
+> exactly — all 8 spring presets, the lit-material tokens (§6b), the named transitions. Get this
+> right and elite feel becomes free downstream; get it wrong and every screen inherits flat motion.
 
 ---
 
@@ -25,14 +30,29 @@
 **Build:** NativeWind theme mapping every semantic color, the gradient library, radii, spacing
 (4pt), shadows (`elev-*`), z-scale, and blur constants. Tokens read from a runtime theme object
 so light/dark swap instantly. Helper `useToken()` + typed token names (no string typos).
-**Done when:** a demo screen renders surfaces/text/borders/gradients purely from tokens, correct in both themes.
+Also encode the **material & light tokens** (§6b): edge-specular colors (`rgba(255,255,255,0.5)`
+light / `0.12` dark), inner-glow opacities, frost-density tiers (canvas ~30–40 / over-color ~50–60),
+grain opacity (~0.02), tinted-shadow colors (a dark tint of accent/warm, never pure `#000`), and the
+time-of-day tint ramp. These are tokens, not magic numbers in components.
+**Done when:** a demo screen renders surfaces/text/borders/gradients/glass purely from tokens, correct
+in both themes, and a glass card shows its top-edge specular and a lit (non-flat) active surface.
 
-### P0.3 — Motion system
-**Goal:** One source for all spring physics so the whole app feels cohesive.
-**Build:** `lib/motion.ts` exporting `springSmooth/Snappy/Bouncy/Drag` (values in §8) + reusable
-animated wrappers (`Pressable` scale-tap 0.97, fade, slide-up). `useReducedMotion()` swaps springs
-for short fades when the OS asks. Document usage.
-**Done when:** a sample button/sheet animate with the presets; reduced-motion verified.
+### P0.3 — Motion system (the feel foundation — build to `05_SIGNATURE_MOTION.md`)
+**Goal:** One source for all motion so the whole app feels like one cohesive, living object.
+**Build:** `lib/motion.ts` exporting **all 8 spring presets** — `smooth / snappy / bouncy / drag /
+gentle / micro / wobble / lazy` (exact configs in `05 §1`) — plus the timed easing curves
+(`easeStandard / easeEntrance / easeExit / easeEmphasized`) and the duration ladder. Then the
+**reusable signature-motion primitives** every later phase composes:
+- `<Pressable>`-wrapping **`Lift`** component (scale 0.97, configurable depth, brightness lift).
+- **Cascade** helper (staggered `entering` with `index*40` clamp) for lists/grids.
+- **Dissolve** + `Layout` reflow helper for removals.
+- A **velocity-handoff** helper for drag release (`withSpring(target, { ...drag, velocity })`).
+- An **ambient loop** hook (`useBreath`, `usePulse`, `useDrift`) that auto-freezes under Reduce Motion.
+- `useReducedMotion()` integrated everywhere → graceful `withTiming` cross-fades, loops freeze to a
+  still frame (never strip feedback). Document each with a one-line usage example.
+**Done when:** a sample button Lifts, a sample list Cascades, a sample element Settles from a drag with
+velocity hand-off, the pulse/breath loops run and freeze correctly under Reduce Motion — all from these
+shared primitives, zero inline spring numbers.
 
 ### P0.4 — Global state store
 **Goal:** Boilerplate-free, slice-based Zustand store matching `AppState`.
@@ -76,8 +96,13 @@ honoring `firstDayOfWeek`. Pure & unit-testable.
 
 ### P0.10 — App shell, tab navigation & safe areas
 **Goal:** The navigational skeleton from `03_SCREEN_MAP.md`.
-**Build:** Glass bottom tab bar (Today/Analytics/Templates/Settings) with springy active state and
-`strokeWidth={1.5}` icons; safe-area + notch handling; tab bar auto-hides on timeline scroll-down,
-returns on scroll-up; placeholder themed screens per tab.
-**States:** active/inactive tab, hidden/visible bar, keyboard-open.
-**Done when:** all four tabs navigate, bar hides/shows smoothly, perfect in light/dark + safe areas.
+**Build:** Glass bottom tab bar (Today/Analytics/Templates/Settings) — a real `BlurView` with a
+top-edge specular hairline so it reads as floating glass, not a bar — `strokeWidth={1.5}` icons;
+safe-area + notch handling; placeholder themed screens per tab.
+**Feel:** the active tab's icon scale-pops (`springSnappy`) and its label/indicator **slides** to the
+new tab (never blinks); inactive→active icon color cross-fades; a `soft` haptic on tab change. The bar
+**translates away** on timeline scroll-down and returns on scroll-up (`springSmooth`, velocity-aware),
+and lifts above the keyboard. Route changes use The Bloom-class transition, not a hard cut.
+**States:** active/inactive tab, hidden/visible bar, keyboard-open, mid-transition.
+**Done when:** all four tabs navigate with the sliding indicator + haptic, bar hides/shows smoothly with
+no jank, glass + specular correct in light/dark, perfect with safe areas.

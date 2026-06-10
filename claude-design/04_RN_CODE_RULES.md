@@ -116,16 +116,69 @@ import { motion } from 'framer-motion';
 <motion.div animate={{ scale: 0.97 }} />
 ```
 
-**Animated press pattern:**
+**Animated press pattern (The Lift — every tappable):**
 ```tsx
-const handlePressIn = () => { scale.value = withSpring(0.97, { stiffness: 500, damping: 25 }); };
-const handlePressOut = () => { scale.value = withSpring(1, { stiffness: 500, damping: 25 }); };
+const scale = useSharedValue(1);
+const style = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));
+const handlePressIn = () => { scale.value = withSpring(0.97, springs.snappy); };
+const handlePressOut = () => { scale.value = withSpring(1, springs.snappy); };
 <Animated.View style={style}>
   <Pressable onPressIn={handlePressIn} onPressOut={handlePressOut} onPress={onPress}>
     {children}
   </Pressable>
 </Animated.View>
 ```
+
+### 5b. Signature motion patterns (implement the Feel Law — `05_SIGNATURE_MOTION.md`)
+
+**Cascade — staggered list/grid mount** (Reanimated Layout Animations, not manual state):
+```tsx
+import Animated, { FadeInDown } from 'react-native-reanimated';
+// In a FlashList/map, offset each item by index*40ms (clamp the cumulative delay):
+<Animated.View entering={FadeInDown.delay(Math.min(index, 8) * 40).springify().damping(20)}>
+  {item}
+</Animated.View>
+```
+
+**Dissolve + neighbor reflow — delete a row** (`Layout` makes siblings flow up):
+```tsx
+import Animated, { FadeOut, LinearTransition } from 'react-native-reanimated';
+<Animated.View layout={LinearTransition.springify()} exiting={FadeOut.duration(180)}>
+  {row}
+</Animated.View>
+```
+
+**Velocity hand-off — The Settle on drag release** (continuous, not animation-from-rest):
+```tsx
+const drag = Gesture.Pan()
+  .onUpdate((e) => { translateY.value = e.translationY; })       // 1:1, no spring DURING drag
+  .onEnd((e) => {
+    translateY.value = withSpring(snapTarget, { ...springs.drag, velocity: e.velocityY });
+  });
+```
+
+**Parallax — scroll-linked depth** (background moves slower than foreground):
+```tsx
+import Animated, { useAnimatedScrollHandler, useAnimatedStyle, interpolate } from 'react-native-reanimated';
+const scrollY = useSharedValue(0);
+const onScroll = useAnimatedScrollHandler((e) => { scrollY.value = e.contentOffset.y; });
+const bgStyle = useAnimatedStyle(() => ({ transform: [{ translateY: scrollY.value * 0.4 }] }));
+// <Animated.ScrollView onScroll={onScroll} scrollEventThrottle={16}> ... </Animated.ScrollView>
+```
+
+**Ambient breath/pulse — looping idle motion** (freeze under Reduce Motion):
+```tsx
+import { withRepeat, withTiming, Easing, useReducedMotion } from 'react-native-reanimated';
+const glow = useSharedValue(0.5);
+const reduced = useReducedMotion();
+useEffect(() => {
+  if (reduced) { glow.value = 0.8; return; }                     // freeze to a beautiful still frame
+  glow.value = withRepeat(withTiming(1, { duration: 2400, easing: Easing.inOut(Easing.ease) }), -1, true);
+}, [reduced]);
+```
+
+**All eight spring presets** come from `src/lib/motion.ts` (`springs.smooth/snappy/bouncy/drag/gentle/micro/wobble/lazy`).
+Never inline raw `{ stiffness, damping }` in a component — import the preset. See `05_SIGNATURE_MOTION.md §1`.
 
 ---
 

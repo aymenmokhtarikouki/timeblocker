@@ -15,18 +15,21 @@ app is complete. Quality is never traded for speed.
 | File | What it is |
 | --- | --- |
 | `00_START_HERE.md` | This file. The protocol + the master prompt queue (checklist). |
-| `01_DESIGN_SYSTEM.md` | The design skill: every token, rule, motion law, and component contract. **Visual law.** |
+| `01_DESIGN_SYSTEM.md` | The design skill: every token, color, type, material, and component contract. **Visual law (how it looks).** |
 | `02_DATA_MODEL.md` | The complete, production data model. **Type law.** |
 | `03_SCREEN_MAP.md` | Navigation, routes, and every screen in the app. |
 | `04_RN_CODE_RULES.md` | **React Native code law.** Every syntax rule, banned web pattern, and RN-specific implementation. **Code law.** |
+| `05_SIGNATURE_MOTION.md` | The spring system, choreography, named signature transitions, living-interface motion, gesture physics, micro-interaction catalog, and haptics-as-feel. **Feel law (how it moves).** |
 | `design.md` | **Portable design brief.** A standalone, self-contained design spec for external AI design tools (e.g. Google Stitch / Gemini / Firebase Studio). Not part of the `next` loop — hand it to the other tool to generate stunning mockups. |
 | `prompts/PXX-*.md` | The actual build prompts, grouped by phase. Each is self-contained. |
 | `PROGRESS.md` | The live bookmark — what's done and what's next. |
 
-> **Four files are loaded as context for every prompt:**
-> `01_DESIGN_SYSTEM.md`, `02_DATA_MODEL.md`, `03_SCREEN_MAP.md`, `04_RN_CODE_RULES.md`.
-> Never build from memory — reread them. `04_RN_CODE_RULES.md` is the final authority on
-> **how** code is written; if a prompt says anything that conflicts with it, `04_RN_CODE_RULES.md` wins.
+> **Five files are loaded as context for every prompt:**
+> `01_DESIGN_SYSTEM.md`, `02_DATA_MODEL.md`, `03_SCREEN_MAP.md`, `04_RN_CODE_RULES.md`, `05_SIGNATURE_MOTION.md`.
+> Never build from memory — reread them. `04_RN_CODE_RULES.md` is the final authority on **how**
+> code is written; `01` is the authority on **how it looks**; `05` is the authority on **how it
+> moves and feels**. A screen that satisfies `01` but not `05` (pixel-perfect but flat motion) is
+> **not done**. If a prompt conflicts with the code law, `04_RN_CODE_RULES.md` wins.
 
 ---
 
@@ -54,7 +57,8 @@ need a backend/account system — flagged where they appear; decide before those
 
 1. Open `PROGRESS.md`, find the first unchecked prompt ID in the master queue below.
 2. Open that prompt's phase file in `prompts/`. Read the full prompt.
-3. Reread the relevant parts of `01_DESIGN_SYSTEM.md`, `02_DATA_MODEL.md`, `03_SCREEN_MAP.md`.
+3. Reread the relevant parts of `01_DESIGN_SYSTEM.md`, `02_DATA_MODEL.md`, `03_SCREEN_MAP.md`,
+   and `05_SIGNATURE_MOTION.md` (the feel — springs, signature transitions, micro-interactions).
 4. Build it **end-to-end**: real, working, wired-in code — no stubs, no placeholder text,
    no "TODO". A new screen must be reachable and rendering real (or realistically mocked) data.
 5. Verify against the **Definition of Done** (below).
@@ -72,18 +76,25 @@ need a backend/account system — flagged where they appear; decide before those
 ## Definition of Done (every prompt must pass)
 
 - ✅ **Feature-complete** per the prompt and `02_DATA_MODEL.md`.
-- ✅ **Pixel-faithful** to `01_DESIGN_SYSTEM.md` — tokens only, spring motion, hairline
-  borders, soft radii, glass elevations; zero banned patterns (no harsh shadows/sharp
-  corners/hardcoded color).
+- ✅ **Pixel-faithful** to `01_DESIGN_SYSTEM.md` — tokens only, hairline borders, soft radii,
+  glass elevations, **lit materials** (§6b: edge specular / inner glow / grain where specified —
+  no flat fills on hero surfaces); zero banned patterns (no harsh shadows/sharp corners/hardcoded color).
+- ✅ **Elite feel** per `05_SIGNATURE_MOTION.md` — nothing teleports; every tappable has The Lift;
+  gestures track 1:1 and hand velocity to a spring; multi-element mounts Cascade (stagger); key
+  success/snap/error moments pair motion **+ haptic**; spring weight matches element size; ambient
+  life present where specified. Pass the §12 elite-feel checklist.
 - ✅ **All states** present: default · empty · loading/skeleton · error · long-content ·
   conflict (where relevant). Happy-path-only is **not** done.
 - ✅ **Light + True-OLED-dark** both correct.
-- ✅ **Accessible**: labels, focus/touch targets ≥44pt, reduced-motion honored, ≥4.5:1 contrast.
-- ✅ **Type-safe** (no `any`), **builds and runs** clean, **`PROGRESS.md` updated**.
+- ✅ **Accessible**: labels, focus/touch targets ≥44pt, reduced-motion honored (graceful
+  cross-fades, not stripped feedback), ≥4.5:1 contrast.
+- ✅ **Type-safe** (no `any`), **builds and runs** clean, holds 120/60fps on target, **`PROGRESS.md` updated**.
 - ✅ **React Native code law** (`04_RN_CODE_RULES.md`) obeyed — zero web-only APIs, zero
   framer-motion, zero CSS backdrop-filter, zero `div/span/button`, zero `localStorage`.
   Every animation is Reanimated 3. Every blur is `BlurView`. Every gradient is `LinearGradient`.
   Every gesture is Gesture Handler. Every navigation is Expo Router.
+- ✅ **The screenshot test:** a 3-second silent recording of any interaction reads as flagship,
+  feature-worthy, screenshot-into-a-gallery premium. If not, it's not done.
 
 ---
 
@@ -263,7 +274,11 @@ need a backend/account system — flagged where they appear; decide before those
 ## Guardrails (apply to every prompt, always)
 
 - `01_DESIGN_SYSTEM.md` is **visual law**: monochrome canvas, color reserved for tags/active
-  blocks, spring physics only, `strokeWidth={1.5}` icons, glass elevations, pill tappables.
+  blocks, lit materials (edge specular/inner glow/grain — never flat hero fills), `strokeWidth={1.5}`
+  icons, glass elevations, pill tappables.
+- `05_SIGNATURE_MOTION.md` is **feel law**: nothing teleports; The Lift on every tappable; 1:1
+  gestures with velocity hand-off; Cascade on mounts; motion **+ haptic** at key moments; ambient
+  life where specified; big = soft/slow, small = tight/fast. Flat motion fails the prompt.
 - `04_RN_CODE_RULES.md` is **code law**: every component is React Native. No exceptions.
   If you catch yourself writing `<div>`, `framer-motion`, `backdrop-filter CSS`, or
   `localStorage` — stop and use the RN equivalent from `04_RN_CODE_RULES.md`.

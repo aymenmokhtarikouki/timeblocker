@@ -1,10 +1,15 @@
 # Phase 10 · External Calendar Sync
 
-> Read `04_RN_CODE_RULES.md` first.
-> Persona: **Principal React Native Engineer**.
+> Read `04_RN_CODE_RULES.md` **and `05_SIGNATURE_MOTION.md`** first.
+> Persona: **Principal React Native Engineer with an elite motion eye**.
 > OAuth: `expo-auth-session`. Tokens: `expo-secure-store`. UI: `View`/`Pressable`/`FlatList`.
 > Status animations: Reanimated 3. No web `fetch`-based OAuth flows, no browser localStorage.
 > ⚠️ P10.2/10.6 need backend — confirm in `PROGRESS.md` first. Mock-first for UI prompts.
+>
+> 🎬 **Signature feel for this phase:** connection cards **Cascade** in and Lift; the live status dot
+> **breathes** while syncing (`usePulse`) and cross-fades color on state change; connect/disconnect
+> toggles flip with `soft` haptics; the global sync indicator pulses gently while working and settles
+> when done. External blocks fade in distinct/translucent. Calm, ambient, never a nagging spinner.
 
 ---
 

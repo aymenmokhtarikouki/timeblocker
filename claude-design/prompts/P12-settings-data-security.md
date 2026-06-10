@@ -1,10 +1,16 @@
 # Phase 12 · Settings, Data, Backup & Security
 
-> Read `04_RN_CODE_RULES.md` first.
-> Persona: **Senior React Native + Security-minded Engineer**.
+> Read `04_RN_CODE_RULES.md` **and `05_SIGNATURE_MOTION.md`** first.
+> Persona: **Senior React Native + Security-minded Engineer with an elite motion eye**.
 > Settings screens: Expo Router file-based routes under `/settings/*`. Lists: `SectionList` or `FlatList`.
 > Secure storage: `expo-secure-store`. File export/share: `expo-sharing` + `expo-file-system`.
 > Encryption: `expo-crypto`. No web `localStorage`, no `Blob` API, no browser file pickers.
+>
+> 🎬 **Signature feel for this phase:** settings should feel *prestigious and calm*, never utilitarian.
+> Rows **Cascade** in and Lift; nested routes slide with spatial continuity (push/pop, The Bloom-class);
+> the appearance **live preview mini-timeline recolors in real time** as options change; the security
+> **shield badge glows/breathes** when E2EE is on; the Danger Zone "slide to confirm" track fills under
+> the thumb 1:1 with mounting haptic intensity and a final `heavy` thud at commit. Toggles flip with `soft` haptics.
 
 ---
 

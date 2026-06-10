@@ -1,10 +1,15 @@
 # Phase 3 · Block Creation & Editing
 
-> Read `04_RN_CODE_RULES.md` first.
-> Persona: **Senior React Native Engineer**.
+> Read `04_RN_CODE_RULES.md` **and `05_SIGNATURE_MOTION.md`** first.
+> Persona: **Senior React Native Engineer with an elite motion eye**.
 > Sheet = `Animated.View` slide-up with Reanimated + `BlurView`. Inputs = `TextInput`, custom
 > wheel-picker, `Pressable` rows. No `<form>`, no `<input type="time">`, no web primitives.
 > The two-tap creation rule: fast, fluid, typing minimal.
+>
+> 🎬 **Elite-feel mandate:** creating a block is the app's most-repeated delight moment — it must feel
+> like magic. The sheet **Blooms** up over a blurred timeline; orbs **Ripple** on select; the dial
+> **detents** haptically; on save the block **Flies** to its slot and lands with a `success` haptic.
+> Reuse the Phase 1 component motion — don't reinvent it. Invalid never shouts; it **wobbles**.
 
 ---
 
@@ -42,11 +47,16 @@ block's expanded view only.
 the create/edit sheet and the expanded block view.
 **Done when:** notes + checklist persist and round-trip; checking items updates the block.
 
-### P3.6 — Quick-save + fly-to-timeline animation
-**Goal:** A satisfying commit.
-**Build:** On save: sheet collapses while the new block "flies" (springBouncy) to its computed timeline
-coordinates; persists immediately to local storage; success haptic. No data loss on interruption.
-**Done when:** the spatial save animation reads clearly and the block lands in the right slot.
+### P3.6 — Quick-save + fly-to-timeline animation (**The Fly** — `05 §4`)
+**Goal:** A satisfying, magical commit — the signature moment of the app.
+**Build:** On save: the sheet Bloom-collapses while a ghost of the new block **travels from the sheet's
+title position to its computed timeline slot** on `springBouncy`, scaling `0.8→1.0` and fading its
+tag-gradient stripe in **last**; persists immediately to local storage. No data loss on interruption.
+**Feel:** the FAB re-emerges as the sheet leaves; the block lands with a soft `success` haptic at the
+exact settle frame and a one-shot glow bloom on arrival. Under Reduce Motion, the block cross-fades into
+its slot (spatial logic preserved, travel removed).
+**Done when:** the Fly reads clearly as "this block came from there and landed here", lands in the
+right slot with the haptic, and degrades gracefully under Reduce Motion.
 
 ### P3.7 — Collision detection & resolution
 **Goal:** Handle overlaps elegantly.

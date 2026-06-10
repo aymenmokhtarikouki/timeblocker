@@ -26,16 +26,23 @@ the app should lower the user's heart rate, not raise it.
 
 ## 2. Expected result (the quality bar)
 
-The output must read as **flagship, App-Store-feature-worthy** design. Concretely:
+The output must read as **flagship, App-Store-feature-worthy, Apple-Design-Award-tier** design. Concretely:
 
-- **Ultra-premium** — the restraint and polish of Apple's own apps; nothing cheap, busy, or generic.
-- **Modern** — 2026 aesthetics: glassmorphism, soft depth, fluid spring motion, big confident type.
-- **Stunning** — at least one "wow" moment per screen (a gradient, a transition, a piece of data viz).
-- **Minimal** — generous whitespace, almost no chrome, color used sparingly and intentionally.
-- **Cohesive** — every screen unmistakably the same family; one design language, zero drift.
-- **Tactile** — everything responds to touch with physical, spring-based motion and subtle haptics.
+- **Ultra-premium** — the restraint and polish of Apple's own apps and visionOS glass; nothing
+  cheap, busy, templated, or generic. Every surface looks like a lit physical material, not a flat fill.
+- **Modern** — 2026 aesthetics: deep glassmorphism, soft ambient depth, fluid spring motion, big
+  confident type, true-OLED black. The kind of screen that defines the year, not follows it.
+- **Stunning** — at least one genuine "wow" per screen: a luminous gradient, a piece of elegant data
+  viz, a glowing live element, a transition worth replaying.
+- **Minimal** — generous whitespace, almost no chrome, color used as sparingly and deliberately as
+  jewelry. What you leave out is the design.
+- **Cohesive** — every screen unmistakably the same family; one design language, zero drift, a
+  signature you'd recognize from a single corner.
+- **Tactile & alive** — everything responds to touch with physical, spring-based motion and subtle
+  haptics; the resting screen breathes faintly (a pulsing "now" line, slow-drifting orbs) — calm, never static.
 
-If a reviewer wouldn't screenshot it for a design gallery, raise the bar.
+The bar: a **3-second silent screen recording of one tap** should be instantly recognizable as a
+flagship app. If a reviewer wouldn't screenshot it for a design gallery, raise the bar.
 
 ---
 
@@ -147,9 +154,15 @@ numbers never jitter. Scales with OS text-size settings.
 ## 10. Depth, glass & shadow
 
 - **Glass:** sheets, sticky headers, the tab bar, and floating bars use a heavy frosted blur
-  (24–40) over a translucent fill, so colorful blocks softly bleed through the chrome.
-- **Shadows:** ultra-diffuse and wide, simulating ambient light — e.g. `0 20px 40px rgba(0,0,0,0.05)`.
-  Never the harsh default drop-shadow look.
+  (24–40) over a translucent fill, so colorful blocks softly bleed through the chrome. Glass over
+  colorful content blurs **denser** than glass over the bare canvas. Every glass surface catches a
+  faint **1px specular highlight along its top edge** — real glass has a lit rim.
+- **Lit materials, never flat fills:** the active block and live elements carry a soft **inner glow**
+  (brightest at center, falling to the edge), not a uniform color. A whisper of **film grain** sits
+  over large dark surfaces and gradients to kill OLED banding and add a filmic, non-digital quality.
+- **Shadows:** ultra-diffuse and wide, simulating ambient light — e.g. `0 20px 40px rgba(0,0,0,0.05)` —
+  and faintly **tinted** by the scene (cooler by day, warmer in the evening), never harsh pure-black.
+- **Vignette:** the canvas corners are imperceptibly darker/cooler, pulling focus gently to center.
 - **Borders:** only 0.5px hairlines in the subtle token. No hard `#000`/`#FFF` lines.
 - **Z-order:** canvas → timeline & blocks → sticky header → floating bars/FAB → bottom sheets (with
   blurred backdrop) → toasts.
@@ -158,14 +171,36 @@ numbers never jitter. Scales with OS text-size settings.
 
 ## 11. Motion & micro-interactions
 
-Physics-based spring motion only. Suggested feel:
+Physics-based spring motion only — nothing teleports, nothing uses linear/mechanical easing.
+**Big elements move soft and slow; small elements move tight and fast.** Suggested feel:
+
 - **Smooth** (sheets, layout, navigation): gentle, settled.
-- **Snappy** (toggles, taps, segments): quick, crisp.
-- **Bouncy** (a new block flying to the timeline, a celebration): lively, with a little overshoot.
-- **Press:** every tappable scales to ~0.97 with a spring.
-- **Sheets:** rise from the bottom; the backdrop blurs and fades in together.
-- **Haptics:** a soft click on snap, a gentle thud on an invalid move, a warm pulse on completion.
-- Respect **Reduce Motion**: replace large springs with quick, tasteful fades.
+- **Snappy** (toggles, taps, segments): quick, crisp, a hair of overshoot.
+- **Bouncy** (a new block flying to the timeline, a celebration): lively, visible overshoot.
+- **Press — "The Lift":** every tappable scales to ~0.97 with a spring + a faint brightness lift.
+
+**Signature transitions** (the house style — reuse them everywhere):
+- **The Bloom** — a sheet rises from the bottom while the backdrop blurs and dims in together; the
+  button that summoned it recedes so the eye follows the new surface.
+- **The Fly** — on save, a new block flies from the create sheet to its exact slot on the timeline,
+  scaling up and fading its tag-gradient in last, landing with a soft haptic.
+- **The Settle** — a dragged block keeps the finger's velocity on release and settles into its snapped
+  slot with a tiny overshoot — never a mechanical glide.
+- **The Ripple** — selecting a tag/orb blooms a soft radial glow from the touch point; the old
+  selection cross-fades out as the new fades in.
+- **The Cascade** — lists and grids (analytics cards, templates, tags) stagger in item by item
+  (~40ms apart), never popping in all at once.
+- **The Morph** — countdowns, durations, and analytics numbers roll/cross-fade as they change
+  (tabular figures, stable width), never a hard digit cut.
+
+**The living interface** (calm, but never dead): the current-time line's glow **breathes** (~2.4s),
+ambient gradient orbs **drift slowly** behind empty states and onboarding, the active block carries a
+barely-there breath, and loading uses a slow diagonal **shimmer**, never a spinner.
+
+- **Haptics:** a soft click on snap, a gentle thud on an invalid move (with a small wobble), a warm
+  pulse on completion — fired at the exact frame the motion lands.
+- Respect **Reduce Motion**: replace large springs/slides with quick, tasteful cross-fades, and
+  freeze ambient loops to a beautiful still frame — calmer, never stripped of feedback.
 
 ---
 
@@ -257,20 +292,42 @@ stock photos · anything that reads as a spreadsheet, a form, or a generic UI-ki
 
 ## 17. Master prompt (paste into your design tool)
 
-> Design a flagship, ultra-premium 2026 mobile app called **Lucent** — a time-blocking app
-> where users plan their day as colorful blocks on a serene 24-hour timeline. Aesthetic:
-> "Dynamic Etherealism" — extreme minimalism, frosted glassmorphism, soft ambient depth, and
-> fluid spring motion. Monochrome skeleton (Pearl `#FBFBFD` light / True-OLED `#000000` dark) with
-> color reserved exclusively for tag gradients, the active block, and the primary action. Faint
-> 0.5px hairlines, ultra-soft diffuse shadows, rounded 28–32px cards, fully-pill buttons, generous
-> whitespace, and confident variable geometric type (Inter/SF Pro) with tabular numbers. Tags use
-> two-stop 135° gradients shown as a 4px stripe, a 10% wash, or a glowing orb. Design these mobile
-> screens with full light + dark variants and empty/loading states: the Today timeline (faint
-> watch-face markers, a glowing pulsing "now" line, floating glass blocks, a frosted date header, a
-> glass FAB, drifting-orb empty state); a bottom-sheet block creator (hero title, tactile time dial,
-> a row of glowing category orbs); a Bento-grid analytics dashboard (mixed card sizes, thin elegant
-> charts, big display numbers); a template/routine builder; a tag manager with a gradient picker;
-> and a calm settings screen with a live theme preview. It must look serene, weightless, and
-> screenshot-worthy — never like a spreadsheet, form, or generic template.
+> Design a flagship, ultra-premium, Apple-Design-Award-tier 2026 mobile app called **Lucent** —
+> a time-blocking app where people design their day as luminous color blocks on a serene 24-hour
+> timeline. Aesthetic: **"Dynamic Etherealism"** — extreme minimalism, deep frosted glassmorphism,
+> soft ambient depth, and fluid physics-based motion. A strictly **monochrome skeleton** (Pearl
+> `#FBFBFD` light / **True-OLED `#000000`** dark) where vibrant color is reserved, like jewelry,
+> **only** for tag gradients, the active block, and the single primary action on screen.
+>
+> Every surface must read as a **lit physical material, never a flat fill**: frosted glass with a
+> faint 1px specular highlight along its top edge, a soft inner glow on the active/live elements, an
+> ultra-faint film grain over dark gradients to kill banding, ultra-diffuse and subtly-tinted
+> shadows (never harsh black), a whisper of vignette pulling focus to center, and only 0.5px hairline
+> separators. Rounded 28–32px cards, fully-pill buttons, generous calm whitespace, and confident
+> variable geometric type (Inter / SF Pro) with tabular figures. Tags use two-stop 135° gradients
+> shown as a 4px leading stripe, a 10% background wash, or a glowing radial orb.
+>
+> The interface is **alive but calm**: a softly **pulsing/breathing accent "now" line**, ambient
+> gradient orbs **drifting slowly** behind empty states, the active block faintly breathing, elegant
+> shimmer skeletons instead of spinners. Motion is spring-physics — a press lifts to 0.97, sheets
+> bloom up from the bottom as the backdrop blurs in, a saved block flies to its timeline slot, lists
+> cascade in with a gentle stagger, numbers morph rather than hard-cut. Big elements move soft and
+> slow; small ones snappy and tight.
+>
+> Design these mobile screens (iPhone 393×852 + Android 412×915), each with **full light + True-OLED
+> dark variants and empty/loading states**: the **Today timeline** (whisper-faint watch-face hour
+> markers, a glowing pulsing "now" line, floating glass blocks with gradient stripes, a frosted
+> floating date header, a glass FAB, a drifting-orb "start planning" empty state); a **bottom-sheet
+> block creator** that blooms over a blurred timeline (oversized hero title field, a tactile analog
+> time dial with a live duration label, a horizontal row of glowing category orbs); a **Bento-grid
+> analytics dashboard** (asymmetric mixed card sizes, thin elegant gradient-colored charts, big
+> Display-weight numbers, an adherence gauge, streak squares, a heatmap); a **template / routine
+> builder** where blocks read as translucent "ghosts" of future days; a **tag manager** with a
+> premium live gradient picker and a searchable icon library; and a **calm settings screen** with a
+> live theme preview that recolors a mini-timeline. Also a home-screen **"Now & Next" widget** with a
+> circular gradient progress ring, and a **Lock-Screen / Live Activity** with a gradient countdown bar.
+>
+> It must feel serene, weightless, luminous, and genuinely screenshot-worthy — **never** like a
+> spreadsheet, a form, a dashboard, or a generic UI-kit template.
 
 Per-screen build specs (for implementation) live alongside this file in `prompts/`.

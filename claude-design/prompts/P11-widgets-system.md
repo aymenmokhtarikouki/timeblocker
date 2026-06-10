@@ -1,10 +1,16 @@
 # Phase 11 · Widgets, Live Activities & System Integration
 
-> Read `04_RN_CODE_RULES.md` first.
+> Read `04_RN_CODE_RULES.md` **and `05_SIGNATURE_MOTION.md`** first.
 > Persona: **Principal React Native / Expo Native Module Engineer**.
 > Widgets: iOS WidgetKit + Android Glance via Expo config plugins (dev build required — not Expo Go).
 > Live Activities: `expo-live-activities` or a native module. Dynamic Island: native Swift extension.
 > In-app code is still React Native (`View`/`Text`/Reanimated). ⚠️ P11.8 needs a backend.
+>
+> 🎬 **Signature feel for this phase:** the premium identity must survive *outside* the app. The widget's
+> circular progress ring fills in the active tag's gradient; the countdown **Morphs** each minute; the
+> Live Activity / Dynamic Island bar grows smoothly and shifts toward the tag color as the block nears
+> end. Widget surfaces are lit (subtle gradient + depth), never flat — they're a tiny Lucent, not a
+> stripped-down list. (Widget OSes constrain animation — honor their limits, but make every allowed frame count.)
 
 ---
 

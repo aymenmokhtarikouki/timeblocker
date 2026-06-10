@@ -3,20 +3,32 @@
 > ⚠️ **React Native project.** Every design token and rule below must be implemented using
 > React Native APIs. For the exact code, see `04_RN_CODE_RULES.md`. CSS properties that
 > don't exist in RN are translated — the intent is preserved, the syntax is RN-native.
+>
+> 🎬 **This file governs how Lucent _looks_. Its companion `05_SIGNATURE_MOTION.md` governs
+> how it _moves and feels_ — read it too. A pixel-perfect screen with flat motion is a fail.**
 
 This is the complete, non-negotiable design standard. Every prompt builds against these
-tokens and rules. The aesthetic target: **ultra-premium, modern, calm, edge-of-2026**.
-Rivals the most refined productivity apps; never looks like a spreadsheet, form, or DB.
+tokens and rules. The aesthetic target: **ultra-premium, elite, calm, edge-of-2026** — the
+restraint of Apple's own apps, the depth of visionOS glass, the quiet confidence of a luxury
+object. Rivals the most refined productivity apps on either store; never looks like a
+spreadsheet, a form, a database, or a UI-kit template. The test for any screen: *would it be
+screenshotted into a design gallery?* If not, the bar is not yet met.
 
 ## 0. The five principles
 1. **Content is the interface.** No heavy card outlines or dividers — define structure with
-   typographic weight/scale shifts and negative space.
-2. **Color is scarce & precious.** The skeleton is monochrome; vibrant color belongs only to
-   user tags, active blocks, and critical actions. The eye goes straight to the schedule.
-3. **Ambient depth, never flat, never harsh.** Layered Z with diffuse shadows and frosted
-   glass. No `shadow-md`, no `#000` borders.
+   typographic weight/scale shifts, negative space, and soft layered depth. Chrome recedes;
+   the user's day is the hero.
+2. **Color is scarce & precious.** The skeleton is monochrome; vibrant gradient color belongs
+   only to user tags, the active block, and the single most important action on screen. Scarcity
+   is what makes the color feel like jewelry, not paint. The eye goes straight to the schedule.
+3. **Ambient depth, never flat, never harsh.** Layered Z with diffuse light, frosted glass,
+   and faint specular sheen — surfaces feel lit, not drawn. No `shadow-md`, no `#000` borders,
+   no flat fills where a whisper of depth belongs.
 4. **Frictionless input.** Two-tap creation rule; gestures and smart defaults over typing.
-5. **Everything springs.** No linear easing anywhere. Motion is physical and cohesive.
+   The interface should feel like molding clay, not filling a form.
+5. **Everything is alive.** No linear easing anywhere; motion is physical, interruptible, and
+   cohesive. The resting state breathes faintly; energy blooms on touch and settles back to calm.
+   See `05_SIGNATURE_MOTION.md` — feel is half the design.
 
 ---
 
@@ -120,20 +132,62 @@ blocks bleed softly through. Borders are always hairline `0.5px` with `border-su
 - Hairline borders: `borderWidth: 0.5`, `borderColor: 'rgba(0,0,0,0.06)'` (light) / `rgba(255,255,255,0.08)` (dark).
   Never use `StyleSheet.hairlineWidth` — it produces 0.33px on some devices, not 0.5px.
 
+## 6b. Material & light (the details that read as "expensive")
+Flat fills are the enemy. Every meaningful surface is a *lit material*, not a colored rectangle.
+These are subtle by design — felt before noticed. **None may be skipped on hero surfaces**
+(sheets, the active block, the FAB, the now-indicator).
+
+| Detail | What it is | Where |
+| --- | --- | --- |
+| **Edge specular** | A 1px inner highlight along a glass surface's **top edge** (`rgba(255,255,255,0.5)` light / `0.12` dark), fading down ~20%. Real glass catches light at its rim. | Sheets, glass bars, FAB, tab bar. |
+| **Inner glow** | A soft inward luminance (not a flat fill) on active/live elements — brightest at center, falling to the edge. | Active block, now-line, focused field, selected orb. |
+| **Frost density tiers** | Glass over colorful blocks blurs **denser** (intensity ~50–60) than glass over the bare canvas (~30–40), so color bleeds softly but text stays crisp. | All `BlurView`s, chosen by what's behind. |
+| **Anti-band grain** | An ultra-faint noise/dither overlay (1–2% opacity) over large dark surfaces and gradients. Kills OLED gradient banding; adds a filmic, non-digital quality. | Canvas, large blocks, orb glows, onboarding. |
+| **Soft vignette** | The canvas corners are imperceptibly darker (dark) / cooler (light) — a few % — pulling focus to center. Never a visible oval. | Root canvas, full-screen states. |
+| **Tinted shadow** | Shadows are **not** pure black — they carry a hint of the scene's ambient (cool by day, warm by evening), very low opacity. | All `elev-*` shadows. |
+| **Gradient falloff** | Orb "glow" mode is a **radial** falloff (bright core → transparent), not a flat disc; ambient orbs are multi-stop and heavily blurred. | TagOrb glow, ambient orbs. |
+
+**RN implementation:**
+- **Edge specular:** a 1px absolutely-positioned `View` (or `LinearGradient` fading to transparent)
+  pinned to the top inside edge of the glass container, above the `BlurView`, below content.
+- **Inner glow:** a centered, large, blurred `LinearGradient`/radial (Skia `RadialGradient`) layer at
+  low opacity behind content; or Skia `Shadow`/`Blur` on a shape. Animate its opacity for the live breath.
+- **Grain:** a tiled semi-transparent noise PNG in `<Image>` with `resizeMode="repeat"` at ~0.02 opacity,
+  **or** a Skia `Turbulence`/`FractalNoise` shader for the ambient layers (P14.12).
+- **Vignette:** a full-screen Skia `RadialGradient` (transparent center → faint dark edge) at `z-0`,
+  or a pre-baked PNG overlay; non-interactive (`pointerEvents="none"`).
+- **Tinted shadow:** set `shadowColor` to a very dark tint of the accent/warm hue, not `#000`
+  (iOS); Android `elevation` can't be tinted — accept the platform default there.
+- Keep all of the above **off the per-frame animation path** unless it's an ambient loop (grain/glow
+  breath); they are mostly static layers. See `04_RN_CODE_RULES.md §5` and Skia usage in P14.12.
+
 ## 7. Z-index hierarchy
 `z-0` canvas → `z-10` grid & blocks → `z-20` sticky header → `z-30` FAB / floating bars →
 `z-50` bottom sheets & blurred backdrops → `z-60` toasts.
 
 ## 8. Motion (Reanimated 3 only — never framer-motion, never CSS transition)
+> **`05_SIGNATURE_MOTION.md` is the full Feel Law** — the complete spring set, easing curves,
+> choreography, named signature transitions (The Lift / Bloom / Fly / Settle / Ripple / Cascade /
+> Dissolve / Morph / Pull), the living-interface ambient motion, gesture physics, and the
+> per-component micro-interaction floor. This section is the summary; build against that file.
+
 | Preset | Spring config | Use |
 | --- | --- | --- |
 | `springSmooth` | stiffness 300, damping 30 | Sheets, layout, route change. |
 | `springSnappy` | stiffness 500, damping 25 | Toggles, taps, segmented. |
 | `springBouncy` | stiffness 400, damping 20 | Block "fly-in", celebratory. |
 | `springDrag` | stiffness 700, damping 40, mass 0.6 | Drag follow / snap. |
+| `springGentle` | stiffness 180, damping 26 | Large/hero, ambient, onboarding. |
+| `springMicro` | stiffness 800, damping 32 | Checkbox, tiny state flips. |
+| `springWobble` | stiffness 600, damping 12 | Invalid / rejected (oscillates). |
+| `springLazy` | stiffness 120, damping 22, mass 1.2 | Zen empty state, heavy float. |
 
-Press → scale `0.97`. Sheets enter `translateY: screenHeight → 0`. Backdrop fades opacity `0→1`.
-Honor `useReducedMotion()` → swap springs for `withTiming(val, { duration: 150 })`.
+Press → **The Lift** (scale `0.97`, bigger surfaces lift less). Sheets → **The Bloom**
+(`translateY: screenHeight → 0` + backdrop blur/dim ramp). New blocks → **The Fly**. Drag release
+→ **The Settle** (velocity hand-off, not a fresh glide). Multi-element mounts → **The Cascade**
+(30–50ms stagger). Rule of weight: **big = soft/slow, small = tight/fast.** Honor
+`useReducedMotion()` → graceful cross-fades (`withTiming 150ms`), ambient loops freeze to a
+beautiful still frame — never strip feedback entirely.
 
 **RN implementation:**
 ```tsx
@@ -189,9 +243,22 @@ Never import from `lucide-react` — it produces SVG web components that don't r
 ✗ happy-path-only screens ✗ pure-white light canvas ✗ cramped/low-whitespace layouts
 ✗ `framer-motion` ✗ `lucide-react` (web) ✗ `backdrop-filter` CSS ✗ `div`/`span`/`button`
 ✗ `localStorage` ✗ `window.*` ✗ `document.*` ✗ `display:grid` ✗ `vh`/`vw` units.
+**Feel bans:** ✗ elements that teleport (appear/move/vanish with no transition) ✗ tappables with
+no press feedback (The Lift) ✗ linear easing on user-caused motion ✗ a fresh animation-from-rest
+on drag release instead of velocity hand-off ✗ multi-element mounts that pop in together instead of
+Cascading ✗ celebratory moments with no haptic ✗ flat fills on hero surfaces (must be lit — §6b)
+✗ mismatched spring weight (tiny chip bouncing like a hero, full sheet snapping instantly).
 
-## 12. Production bar
-120Hz-smooth, zero jank on drag/scroll · no layout shift on theme switch · respects safe
-areas & notches · supports OS text scaling · full light+dark+high-contrast · every
-interactive element has an `accessibilityLabel` and an obvious pressed/selected state.
-Builds and runs on both iOS and Android with no console errors or warnings.
+## 12. Production bar (elite tier — the screenshot test)
+120Hz-smooth, **zero** jank on drag/scroll · no layout shift or flash on theme switch · respects
+safe areas, notches & the Dynamic Island · supports OS text scaling without breaking layout · full
+light + True-OLED-dark + high-contrast · every interactive element has an `accessibilityLabel`, an
+obvious pressed/selected state, and **The Lift** · every surface is a *lit material* (§6b), never a
+flat fill · every interaction has motion **and** (at key moments) a haptic, per `05_SIGNATURE_MOTION.md`
+· nothing teleports — everything enters, responds, and exits with intention · ambient life present
+where specified and frozen gracefully under Reduce Motion. Builds and runs on both iOS and Android
+with no console errors or warnings.
+
+**The single bar that subsumes the rest:** a 3-second silent screen recording of any one
+interaction should be instantly recognizable as a flagship, App-Store-feature-worthy app — and
+worth screenshotting. If it isn't, it isn't done.
