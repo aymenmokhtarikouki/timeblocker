@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Lucent runtime design tokens.
+ * These RGB triplets back the semantic NativeWind color names defined in
+ * tailwind.config.js. Light = "Pearl", dark = "True OLED". The theme engine
+ * (P0.6) swaps the active set; full token layer is encoded in P0.2.
+ */
+
+:root {
+  /* Pearl (light) */
+  --color-canvas: 251 251 253; /* #FBFBFD */
+  --color-surface: 255 255 255; /* #FFFFFF */
+  --color-elevated: 243 243 246; /* #F3F3F6 */
+  --color-text-primary: 17 17 19; /* #111113 */
+  --color-text-secondary: 134 134 139; /* #86868B */
+  --color-text-tertiary: 176 176 182; /* #B0B0B6 */
+  --color-accent: 79 70 229; /* #4F46E5 */
+  --color-success: 52 199 89; /* #34C759 */
+  --color-warning: 255 159 10; /* #FF9F0A */
+  --color-critical: 255 69 58; /* #FF453A */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* True OLED (dark) */
+    --color-canvas: 0 0 0; /* #000000 */
+    --color-surface: 14 14 17; /* #0E0E11 */
+    --color-elevated: 26 26 30; /* #1A1A1E */
+    --color-text-primary: 255 255 255; /* #FFFFFF */
+    --color-text-secondary: 152 152 160; /* #9898A0 */
+    --color-text-tertiary: 106 106 114; /* #6A6A72 */
+    --color-accent: 99 102 241; /* #6366F1 */
+    --color-success: 48 209 88; /* #30D158 */
+    --color-warning: 255 159 10; /* #FF9F0A */
+    --color-critical: 255 69 58; /* #FF453A */
+  }
+}
